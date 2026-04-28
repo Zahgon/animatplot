@@ -36,7 +36,7 @@ class Update(Block):
         func(0, *fargs)
 
     def _update(self, i):
-        self.func(i, *self.fargs)
+        pass
 
     def __len__(self):
         return self.length
@@ -72,5 +72,4 @@ class Nuke(Update):
         The matplotlib axes to which the block is attached.
     """
     def _update(self, i):
-        self.ax.clear()
-        self.func(i, *self.fargs)
+        pass

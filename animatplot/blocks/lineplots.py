@@ -121,10 +121,7 @@ class Line(Block):
                                   y_first_frame_data, **kwargs)
 
     def _update(self, frame):
-        frame_slice = self._make_slice(frame, dim=2)
-        x_vector = self.x[frame_slice]
-        y_vector = self.y[frame_slice]
-        self.line.set_data(x_vector, y_vector)
+        pass
 
     def __len__(self):
         return self.y.shape[self.t_axis]
@@ -206,32 +203,13 @@ class Scatter(Block):
                                     self.s[s_Slice], self.c, **kwargs)
 
     def _parse_s(self, s):
-        s = np.asanyarray(s)
-        self._s_like_x = (s.shape == self.x.shape)
-        if not self._s_like_x:
-            if len(s.shape) == 0:
-                s = s[None]
-            else:
-                raise ValueError("s is not a scalar, or like x/y.")
-        return s
+        pass
 
     def _make_s_slice(self, i, dim):
-        if self._s_like_x:
-            return self._make_slice(i, dim)
-        return 0
+        pass
 
     def _update(self, i):
-        Slice = self._make_slice(i, 2)
-        s_slice = self._make_s_slice(i, 2)
-
-        x, y = self.x[Slice], self.y[Slice]
-        data = np.vstack((x, y)).T
-
-        self.scat.set_offsets(data)  # x, y
-        if self._s_like_x:
-            self.scat._sizes = self.s[s_slice]
-        # self.scat.set_array(x_vector, y_vector) # color
-        return self.scat
+        pass
 
     def __len__(self):
         if self._is_list:

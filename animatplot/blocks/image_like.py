@@ -71,13 +71,7 @@ class Pcolormesh(Block):
             self.quad = self.ax.pcolormesh(self.X, self.Y, self.C[Slice], **kwargs)
 
     def _update(self, i):
-        if self.shading == "flat":
-            Slice = self._make_pcolormesh_flat_slice(i, 3)
-            self.quad.set_array(self.C[Slice].ravel())
-        else:
-            Slice = self._make_slice(i, 3)
-            self.quad.set_array(self.C[Slice])
-        return self.quad
+        pass
 
     def __len__(self):
         if self._is_list:
@@ -85,11 +79,7 @@ class Pcolormesh(Block):
         return self.C.shape[self.t_axis]
 
     def _make_pcolormesh_flat_slice(self, i, dim):
-        if self._is_list:
-            return i
-        Slice = [slice(-1)]*3  # weird thing to make animation work
-        Slice[self.t_axis] = i
-        return tuple(Slice)
+        pass
 
 
 class Imshow(Block):
@@ -131,9 +121,7 @@ class Imshow(Block):
         self.im = self.ax.imshow(self.ims[Slice], **kwargs)
 
     def _update(self, i):
-        Slice = self._make_slice(i, self._dim)
-        self.im.set_array(self.ims[Slice])
-        return self.im
+        pass
 
     def __len__(self):
         if self._is_list:

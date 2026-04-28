@@ -42,8 +42,4 @@ class Block:
 
     def _make_slice(self, i, dim):
         """A helper function to slice arrays or lists"""
-        if self._is_list:
-            return i
-        Slice = [slice(None)]*dim
-        Slice[self.t_axis] = i
-        return tuple(Slice)
+        pass

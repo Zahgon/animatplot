@@ -52,4 +52,4 @@ class Timeline:
 
     def _update(self):
         """Increments the current time."""
-        self.index = (self.index + 1) % self._len
+        pass

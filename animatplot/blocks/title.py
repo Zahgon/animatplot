@@ -90,8 +90,7 @@ class Title(Block):
         self._update(0)
 
     def _update(self, i):
-        self.text = self.ax.set_title(label=self.titles[i], **self._mpl_kwargs)
-        return self.text
+        pass
 
     def __len__(self):
         return self._length

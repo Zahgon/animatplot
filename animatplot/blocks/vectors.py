@@ -57,9 +57,7 @@ class Quiver(Block):
                                 **kwargs)
 
     def _update(self, i):
-        Slice = self._make_slice(i, self._dim)
-        self.Q.set_UVC(self.U[Slice], self.V[Slice])
-        return self.Q
+        pass
 
     def __len__(self):
         if self._is_list:
@@ -107,20 +105,4 @@ def vector_comp(X, Y, U, V, skip=5, *, t_axis=0, pcolor_kw={}, quiver_kw={}):
         A list of all the blocks used in the animation. The list
         contains a Pcolorblock, and a Quiver block in that order.
     """
-    # plot the magnitude of the vectors as a pcolormesh
-    magnitude = np.sqrt(U**2+V**2)
-    pcolor_block = Pcolormesh(X, Y, magnitude, t_axis=t_axis, **pcolor_kw)
-
-    # use a subset of the data to plot the arrows as a quiver plot.
-    xy_slice = tuple([slice(None, None, skip)]*len(X.shape))
-
-    uv_slice = [slice(None, None, skip)]*len(U.shape)
-    uv_slice[t_axis] = slice(None)
-    uv_slice = tuple(uv_slice)
-
-    quiver_block = Quiver(X[xy_slice], Y[xy_slice],
-                          U[uv_slice]/magnitude[uv_slice],
-                          V[uv_slice]/magnitude[uv_slice],
-                          t_axis=t_axis, **quiver_kw)
-
-    return [pcolor_block, quiver_block]
+    pass

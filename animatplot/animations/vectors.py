@@ -55,12 +55,4 @@ def vector_plot(X, Y, U, V, t, skip=5, *, t_axis=0, units='', fps=10,
     Animatplot.Timeline
         The timeline that was generated for the animation.
     """
-    # plot the magnitude of the vectors as a pcolormesh
-    blocks = vector_comp(X, Y, U, V, skip, t_axis=t_axis,
-                         pcolor_kw=pcolor_kw, quiver_kw=quiver_kw)
-
-    # create the animation
-    timeline = Timeline(t, units=units, fps=fps)
-    anim = Animation(blocks, timeline)
-
-    return anim, blocks, timeline
+    pass
